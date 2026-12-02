@@ -6,6 +6,7 @@ from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
 from django.views.decorators.http import require_POST
+from django.utils.http import url_has_allowed_host_and_scheme
 from django.db.models import Q
 
 # Recipe search and where we pass in flavor profile
@@ -140,7 +141,10 @@ def toggle_favorite(request, pk):
         recipe.favorites.remove(request.user)
     else:
         recipe.favorites.add(request.user)
-    return redirect(request.META.get('HTTP_REFERER', 'recipe_search'))
+    back = request.META.get('HTTP_REFERER', '')
+    if url_has_allowed_host_and_scheme(back, allowed_hosts={request.get_host()}, require_https=request.is_secure()):
+        return redirect(back)
+    return redirect('recipe_search')
 
 # Follow User
 from django.contrib.auth.decorators import login_required
