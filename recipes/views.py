@@ -5,7 +5,8 @@ from .forms import ReviewForm
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
-from django.db.models import Q 
+from django.views.decorators.http import require_POST
+from django.db.models import Q
 
 # Recipe search and where we pass in flavor profile
 
@@ -132,6 +133,7 @@ def global_feed(request):
 
 # User Favorites
 @login_required
+@require_POST
 def toggle_favorite(request, pk):
     recipe = get_object_or_404(Recipe, pk=pk)
     if recipe.favorites.filter(id=request.user.id).exists():
@@ -146,6 +148,7 @@ from django.shortcuts import redirect
 from .models import Follow # Make sure you added the Follow model from earlier!
 
 @login_required
+@require_POST
 def toggle_follow(request, username):
     user_to_follow = get_object_or_404(User, username=username)
     

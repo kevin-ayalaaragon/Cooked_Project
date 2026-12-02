@@ -30,13 +30,16 @@
                     <div class="card h-100 shadow-sm border-0 recipe-card">
                         <div class="card-body p-4 text-center">
                             <div class="text-end mb-2">
-                                <a href="{% url 'toggle_favorite' recipe.pk %}" class="text-decoration-none">
-                                    {% if user in recipe.favorites.all %}
-                                        <span style="color: #ff4d4d; font-size: 1.5rem;">❤️</span>
-                                    {% else %}
-                                        <span style="color: #ccc; font-size: 1.5rem;">🤍</span>
-                                    {% endif %}
-                                </a>
+                                <form action="{% url 'toggle_favorite' recipe.pk %}" method="post" class="d-inline">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn btn-link p-0 text-decoration-none" aria-label="Toggle favorite">
+                                        {% if user in recipe.favorites.all %}
+                                            <span style="color: #ff4d4d; font-size: 1.5rem;">❤️</span>
+                                        {% else %}
+                                            <span style="color: #ccc; font-size: 1.5rem;">🤍</span>
+                                        {% endif %}
+                                    </button>
+                                </form>
                             </div>
 
                             {% if recipe.reviews.count >= 2 %}
