@@ -3,7 +3,3 @@ gunicorn
 whitenoise
 dj-database-url
 psycopg2-binary
-pandas
-scikit-learn
-scipy
-numpy
